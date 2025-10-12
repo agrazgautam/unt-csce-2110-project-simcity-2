@@ -409,3 +409,29 @@ zone selectRegion(const vector<vector<zone>>& grid, const position& cell, const 
 
 
 }
+
+
+// This function is to capitalize a given string
+string capitalizeString(const string text)
+{
+    string value = text;
+
+    for (int i = 0; i < text.length(); i++)
+    {
+        value[i] = toupper(text[i]);
+    }
+
+    return value;
+}
+
+string whiteSpaceString(const string text)
+{
+    string value = text;
+
+    for (int i = 0; i < text.length(); i++)
+    {
+        if (isspace(value[i]) || value[i] == '\0') {value[i] = ' ';}
+    }
+
+    return value;
+}

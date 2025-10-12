@@ -130,4 +130,8 @@ void updatePollution(vector<vector<zone>>& grid, const position& cell);
 
 void updateAvailableZone(vector<vector<zone>>& grid, zone cell, const char& type);
 
+string capitalizeString(const string text);
+
+string whiteSpaceString(const string text);
+
 #endif
