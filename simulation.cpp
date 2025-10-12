@@ -48,6 +48,25 @@ int zone::getPopulation ()
 }
 
 
+zone* zone::operator+ (zone* other)
+{
+    if (type != other->type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
+    }
+
+    zone* sum = new zone();
+
+    sum->type = type;
+    sum->pollution = pollution + other->pollution;
+    sum->count = count + other->count;
+
+    return sum;
+
+
+}
+
+
 commercial::commercial() : zone() // calling zone constructor
 {
     population = 0;
@@ -85,6 +104,36 @@ void commercial::derivedClassIdentifier () {/* This is just for identifying deri
 int commercial::getPopulation()
 {
     return population;
+}
+
+
+zone* commercial::operator+ (zone* other)
+{
+    if (type != other->type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
+    }
+
+    commercial* sum = new commercial();
+    sum->type = type;
+    sum->pollution = pollution + other->pollution;
+    sum->count = count + other->count;
+
+    commercial* d = dynamic_cast<commercial*>(other);
+
+    if (d)
+    {
+        sum->population = population + d->population;
+        sum->goods = goods + d->goods;
+        sum->job = job + d->job;
+
+        delete [] d;
+
+        return sum;       
+    }
+    
+    return sum;
+
 }
 
 
@@ -127,6 +176,39 @@ int industrial::getPopulation()
 }
 
 
+
+zone* industrial::operator+ (zone* other)
+{
+    if (type != other->type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
+    }
+
+    industrial* sum = new industrial();
+    sum->type = type;
+    sum->pollution = pollution + other->pollution;
+    sum->count = count + other->count;
+
+    industrial* d = dynamic_cast<industrial*>(other);
+
+    if (d)
+    {
+        sum->population = population + d->population;
+        sum->goods = goods + d->goods;
+        sum->job = job + d->job;
+
+        delete [] d;
+
+        return sum;       
+    }
+    
+    return sum;
+
+}
+
+
+
+
 residential::residential() : zone()
 {
     population = 0;
@@ -161,6 +243,37 @@ int residential::getPopulation()
 {
     return population;
 }
+
+
+zone* residential::operator+ (zone* other)
+{
+    if (type != other->type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
+    }
+
+    residential* sum = new residential();
+    sum->type = type;
+    sum->pollution = pollution + other->pollution;
+    sum->count = count + other->count;
+
+    residential* d = dynamic_cast<residential*>(other);
+
+    if (d)
+    {
+        sum->population = population + d->population;
+        sum->job = job + d->job;
+
+        delete [] d;
+
+        return sum;       
+    }
+    
+    return sum;
+
+}
+
+
 
 /************************************************************************************************************************************************************************************************/
 
@@ -199,15 +312,15 @@ position largest(const vector<vector<zone*>>& grid, const string& type)
 
 }
 
-zone available(const vector<vector<zone>>& grid, const char& type)
+zone available(const vector<vector<zone*>>& grid, const string& type)
 {
     zone total;
     total.type = type;
-    for (vector<vector<zone>>::const_iterator row = grid.begin(); row != grid.end(); row++)
+    for (vector<vector<zone*>>::const_iterator row = grid.begin(); row != grid.end(); row++)
     {
-        for (vector<zone>::const_iterator cell = row->begin(); cell != row->end(); cell++)
+        for (vector<zone*>::const_iterator cell = row->begin(); cell != row->end(); cell++)
         { 
-            if (cell->type == type)
+            if ((*cell)->type == type)
             {
                 total = total + *cell;
 

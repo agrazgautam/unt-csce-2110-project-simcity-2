@@ -56,6 +56,7 @@ class zone // Base Class
 
 
     zone operator+ (const zone& other);
+    virtual zone* operator+ (zone* other);
 };
 
 
@@ -72,6 +73,8 @@ class commercial : public zone
     int getPopulation() override;
 
     commercial operator+ (const commercial& other);
+
+    zone* operator+ (zone* other) override;
 };
 
 
@@ -93,6 +96,8 @@ class industrial : public zone
     int getPopulation() override;
 
     industrial operator+ (const industrial& other);
+
+    zone* operator+ (zone* other) override;
 };
 
 
@@ -108,6 +113,8 @@ class residential : public zone
     residential operator+ (const residential& other);
 
     int getPopulation() override;
+
+    zone* operator+ (zone* other) override;
 };
 
 
@@ -124,7 +131,7 @@ struct position
 position largest(const vector<vector<zone*>>& grid, const string& type); // It will return the position of the first largest value.
 
 
-zone available(const vector<vector<zone>>& grid, const char& type);
+zone available(const vector<vector<zone*>>& grid, const string& type);
 
 
 zone adjacent(const vector<vector<zone>>& grid, const position& cell, const char& type);
