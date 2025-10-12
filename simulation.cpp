@@ -40,6 +40,8 @@ zone zone::operator+ (const zone& other)
     return sum;
 }
 
+void zone::derivedClassIdentifier() {/* This is the default virtual function for base classes. Must override this on derived classes. */}
+
 
 commercial::commercial() : zone() // calling zone constructor
 {
@@ -71,6 +73,8 @@ commercial commercial::operator+ (const commercial& other)
     return sum;
 
 }
+
+void commercial::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
 
 
 
@@ -105,6 +109,9 @@ industrial industrial::operator+ (const industrial& other)
 
 }
 
+void industrial::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
+
+
 
 residential::residential() : zone()
 {
@@ -133,6 +140,8 @@ residential residential::operator+ (const residential& other)
     return sum;
 
 }
+
+void residential::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
 
 /************************************************************************************************************************************************************************************************/
 

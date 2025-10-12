@@ -51,7 +51,7 @@ class zone // Base Class
      
     // This must be overwritten in each derived class
     virtual void derivedClassIdentifier ();
-    
+
 
     zone operator+ (const zone& other);
 };
@@ -65,7 +65,7 @@ class commercial : public zone
     int goods;
     int job;
 
-    void derivedClassIdentifier ();
+    void derivedClassIdentifier () override;
 
     commercial operator+ (const commercial& other);
 };
@@ -84,7 +84,7 @@ class industrial : public zone
         Only industrial type produces pollution. But it spreades across.
     */
 
-    void derivedClassIdentifier ();
+    void derivedClassIdentifier () override;
 
     industrial operator+ (const industrial& other);
 };
@@ -97,7 +97,7 @@ class residential : public zone
     int population;
     int job;
 
-    void derivedClassIdentifier ();
+    void derivedClassIdentifier () override;
 
     residential operator+ (const residential& other);
 };
