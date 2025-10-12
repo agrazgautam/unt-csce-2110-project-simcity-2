@@ -34,14 +34,38 @@ zone zone::operator+ (const zone& other)
 
     zone sum;
     sum.type = this->type;
-    sum.population = this->population + other.population;
     sum.pollution = this->pollution + other.pollution;
-    sum.goods = this->goods + other.goods;
-    sum.job = this->job + other.job;
     sum.count = this->count + other.count;
 
     return sum;
 }
+
+
+commercial::commercial() : zone() // calling zone constructor
+{
+    population = 0;
+    goods = 0;
+    job = 0;
+
+}
+
+
+
+industrial::industrial() : zone()
+{
+    population = 0;
+    goods = 0;
+    job = 0;
+}
+
+
+residential::residential() : zone()
+{
+    population = 0;
+    job = 0;
+}
+
+/************************************************************************************************************************************************************************************************/
 
 
 position::position()
