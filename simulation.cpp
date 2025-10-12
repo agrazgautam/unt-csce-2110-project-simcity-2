@@ -174,7 +174,7 @@ position::position()
 
 
 // This function will return the x,y coordinate of the largest value. If the value is 0 or the type does not exist, it will return negative.
-position largest(const vector<vector<zone>>& grid, const char& type)
+position largest(const vector<vector<zone*>>& grid, const string& type)
 {
     position cell;
     int largest = 0;
@@ -183,13 +183,13 @@ position largest(const vector<vector<zone>>& grid, const char& type)
     {
         for (size_t col = 0; col < grid.at(row).size(); col++)
         {
-            if ( grid.at(row).at(col).type == type )
+            if ( grid.at(row).at(col)->type == type )
             {
-                if ((grid.at(row).at(col).population > 0 )&& (grid.at(row).at(col).population > largest))
+                if ((grid.at(row).at(col)->getPopulation() > 0 )&& (grid.at(row).at(col)->getPopulation() > largest))
                 {
                     cell.row = row;
                     cell.col = col;
-                    largest = grid.at(row).at(col).population;
+                    largest = grid.at(row).at(col)->getPopulation();
                 }
             }
         }

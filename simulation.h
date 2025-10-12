@@ -121,7 +121,7 @@ struct position
 };
 
 
-position largest(const vector<vector<zone>>& grid, const char& type); // It will return the position of the first largest value.
+position largest(const vector<vector<zone*>>& grid, const string& type); // It will return the position of the first largest value.
 
 
 zone available(const vector<vector<zone>>& grid, const char& type);
