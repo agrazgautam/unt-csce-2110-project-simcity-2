@@ -42,6 +42,7 @@ class zone // Base Class
 {
     public:
         zone(); // Base class Constructor
+        zone(string name);
 
         // These are the basic property of a zone type.
         
@@ -57,6 +58,7 @@ class zone // Base Class
 
     zone operator+ (const zone& other);
     virtual zone* operator+ (zone* other);
+    virtual zone* clone();
 };
 
 
@@ -75,6 +77,8 @@ class commercial : public zone
     commercial operator+ (const commercial& other);
 
     zone* operator+ (zone* other) override;
+
+    zone* clone() override;
 };
 
 
@@ -98,6 +102,8 @@ class industrial : public zone
     industrial operator+ (const industrial& other);
 
     zone* operator+ (zone* other) override;
+
+    zone* clone() override;
 };
 
 
@@ -115,6 +121,8 @@ class residential : public zone
     int getPopulation() override;
 
     zone* operator+ (zone* other) override;
+
+    zone* clone() override;
 };
 
 
@@ -131,7 +139,7 @@ struct position
 position largest(const vector<vector<zone*>>& grid, const string& type); // It will return the position of the first largest value.
 
 
-zone available(const vector<vector<zone*>>& grid, const string& type);
+zone* available(const vector<vector<zone*>>& grid, const string& type);
 
 
 zone adjacent(const vector<vector<zone>>& grid, const position& cell, const char& type);

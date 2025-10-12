@@ -25,6 +25,13 @@ zone::zone()
 
 };
 
+zone::zone(string name)
+{
+    type = name;
+    pollution = 0;
+    count = 0;
+}
+
 zone zone::operator+ (const zone& other)
 {
     if (this->type != other.type)
@@ -66,8 +73,13 @@ zone* zone::operator+ (zone* other)
 
 }
 
+zone* zone::clone()
+{
+    return new zone();
+}
 
-commercial::commercial() : zone() // calling zone constructor
+
+commercial::commercial() : zone("C") // calling zone constructor
 {
     population = 0;
     goods = 0;
@@ -137,7 +149,13 @@ zone* commercial::operator+ (zone* other)
 }
 
 
-industrial::industrial() : zone()
+zone* commercial::clone()
+{
+    return new commercial();
+}
+
+
+industrial::industrial() : zone("I")
 {
     population = 0;
     goods = 0;
@@ -207,9 +225,13 @@ zone* industrial::operator+ (zone* other)
 }
 
 
+zone* industrial::clone()
+{
+    return new industrial();
+}
 
 
-residential::residential() : zone()
+residential::residential() : zone("R")
 {
     population = 0;
     job = 0;
@@ -275,6 +297,12 @@ zone* residential::operator+ (zone* other)
 
 
 
+zone* residential::clone()
+{
+    return new residential();
+}
+
+
 /************************************************************************************************************************************************************************************************/
 
 
@@ -312,17 +340,17 @@ position largest(const vector<vector<zone*>>& grid, const string& type)
 
 }
 
-zone available(const vector<vector<zone*>>& grid, const string& type)
+zone* available(const vector<vector<zone*>>& grid, const string& type)
 {
-    zone total;
-    total.type = type;
+    zone* total = nullptr;
+    //total->type = type;
     for (vector<vector<zone*>>::const_iterator row = grid.begin(); row != grid.end(); row++)
     {
         for (vector<zone*>::const_iterator cell = row->begin(); cell != row->end(); cell++)
         { 
             if ((*cell)->type == type)
             {
-                total = total + *cell;
+                total = (*cell) + (total);
 
             }
 
