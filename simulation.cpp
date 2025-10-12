@@ -42,6 +42,11 @@ zone zone::operator+ (const zone& other)
 
 void zone::derivedClassIdentifier() {/* This is the default virtual function for base classes. Must override this on derived classes. */}
 
+int zone::getPopulation ()
+{
+    return 0;
+}
+
 
 commercial::commercial() : zone() // calling zone constructor
 {
@@ -77,6 +82,11 @@ commercial commercial::operator+ (const commercial& other)
 void commercial::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
 
 
+int commercial::getPopulation()
+{
+    return population;
+}
+
 
 industrial::industrial() : zone()
 {
@@ -111,6 +121,10 @@ industrial industrial::operator+ (const industrial& other)
 
 void industrial::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
 
+int industrial::getPopulation()
+{
+    return population;
+}
 
 
 residential::residential() : zone()
@@ -142,6 +156,11 @@ residential residential::operator+ (const residential& other)
 }
 
 void residential::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
+
+int residential::getPopulation()
+{
+    return population;
+}
 
 /************************************************************************************************************************************************************************************************/
 

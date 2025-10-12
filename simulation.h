@@ -52,6 +52,8 @@ class zone // Base Class
     // This must be overwritten in each derived class
     virtual void derivedClassIdentifier ();
 
+    virtual int getPopulation();
+
 
     zone operator+ (const zone& other);
 };
@@ -66,6 +68,8 @@ class commercial : public zone
     int job;
 
     void derivedClassIdentifier () override;
+
+    int getPopulation() override;
 
     commercial operator+ (const commercial& other);
 };
@@ -86,6 +90,8 @@ class industrial : public zone
 
     void derivedClassIdentifier () override;
 
+    int getPopulation() override;
+
     industrial operator+ (const industrial& other);
 };
 
@@ -100,6 +106,8 @@ class residential : public zone
     void derivedClassIdentifier () override;
 
     residential operator+ (const residential& other);
+
+    int getPopulation() override;
 };
 
 
