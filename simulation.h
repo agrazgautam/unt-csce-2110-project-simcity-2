@@ -48,8 +48,11 @@ class zone // Base Class
         string type;
         int pollution;
         int count;
-        
+     
+    // This must be overwritten in each derived class
     virtual void derivedClassIdentifier ();
+    
+
     zone operator+ (const zone& other);
 };
 
@@ -63,6 +66,8 @@ class commercial : public zone
     int job;
 
     void derivedClassIdentifier ();
+
+    commercial operator+ (const commercial& other);
 };
 
 
@@ -80,6 +85,8 @@ class industrial : public zone
     */
 
     void derivedClassIdentifier ();
+
+    industrial operator+ (const industrial& other);
 };
 
 
@@ -91,6 +98,8 @@ class residential : public zone
     int job;
 
     void derivedClassIdentifier ();
+
+    residential operator+ (const residential& other);
 };
 
 

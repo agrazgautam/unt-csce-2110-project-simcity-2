@@ -29,7 +29,7 @@ zone zone::operator+ (const zone& other)
 {
     if (this->type != other.type)
     {
-        throw invalid_argument("The type must match for adding. Type LHS: " + string(1, this->type) + " Type RHS: " + string(1, other.type));
+        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
     }
 
     zone sum;
@@ -49,6 +49,29 @@ commercial::commercial() : zone() // calling zone constructor
 
 }
 
+commercial commercial::operator+ (const commercial& other)
+{
+    if (this->type != other.type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
+    }
+
+    zone sumBase;
+    commercial sum;
+    sumBase = zone::operator+(other);
+
+    sum.type = this->type;
+    sum.pollution = sumBase.pollution;
+    sum.count = sumBase.count;
+
+    sum.population = this->population + other.population;
+    sum.goods = this->goods + other.goods;
+    sum.job = this->job + other.job;
+
+    return sum;
+
+}
+
 
 
 industrial::industrial() : zone()
@@ -59,10 +82,56 @@ industrial::industrial() : zone()
 }
 
 
+industrial industrial::operator+ (const industrial& other)
+{
+    if (this->type != other.type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
+    }
+
+    zone sumBase;
+    industrial sum;
+    sumBase = zone::operator+(other);
+
+    sum.type = this->type;
+    sum.pollution = sumBase.pollution;
+    sum.count = sumBase.count;
+
+    sum.population = this->population + other.population;
+    sum.goods = this->goods + other.goods;
+    sum.job = this->job + other.job;
+
+    return sum;
+
+}
+
+
 residential::residential() : zone()
 {
     population = 0;
     job = 0;
+}
+
+residential residential::operator+ (const residential& other)
+{
+    if (this->type != other.type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
+    }
+
+    zone sumBase;
+    residential sum;
+    sumBase = zone::operator+(other);
+
+    sum.type = this->type;
+    sum.pollution = sumBase.pollution;
+    sum.count = sumBase.count;
+
+    sum.population = this->population + other.population;
+    sum.job = this->job + other.job;
+
+    return sum;
+
 }
 
 /************************************************************************************************************************************************************************************************/
