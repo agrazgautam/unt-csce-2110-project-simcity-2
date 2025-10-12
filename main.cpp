@@ -372,6 +372,25 @@ int main()
 
     }
 
+    // Delete the memory for zones
+
+    for (vector<vector<zone*>>::iterator row = grid.begin(); row != grid.end(); row++)
+    {
+        for (vector<zone*>::iterator cell = row->begin(); cell != row->end(); cell++)
+        {
+            delete [] (*cell); // Free Memory
+        }
+
+        row->clear();
+        row->shrink_to_fit();
+
+    }
+
+    grid.clear();
+    grid.shrink_to_fit();
+
+
+
 
     return 0;
 }
