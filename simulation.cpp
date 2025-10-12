@@ -19,11 +19,8 @@ config::config()
 
 zone::zone()
 {
-    type = 'n';
-    population = 0;
+    type = "";
     pollution = 0;
-    goods = 0;
-    job = 0;
     count = 0;
 
 };

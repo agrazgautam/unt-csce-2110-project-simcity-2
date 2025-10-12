@@ -36,23 +36,56 @@ The zone class has its type, population, pollution, and goods.
 
 */
 
-class zone
+// Defining zone as Base Class and deriving other classes from it for easier feature addition and implementation
+
+class zone // Base Class
 {
     public:
-        zone();
-        char type;
-        int population, pollution;
-        int goods, job;
+        zone(); // Base class Constructor
+
+        // These are the basic property of a zone type.
+        
+        string type;
+        int pollution;
         int count;
         
-        /*
-        The industrial population provides goods to the commercial zones, at a rate of one good per population
-        Only industrial type produces pollution. But it spreades across.
-        */
 
     zone operator+ (const zone& other);
 };
 
+
+class commercial : public zone
+{
+    public:
+    commercial();
+    int population;
+    int goods;
+    int job;
+};
+
+
+class industrial : public zone
+{
+    public:
+    industrial();
+    int population;
+    int goods;
+    int job;
+
+    /*
+        The industrial population provides goods to the commercial zones, at a rate of one good per population
+        Only industrial type produces pollution. But it spreades across.
+    */
+};
+
+
+class residential : public zone
+{
+    public:
+    residential();
+    int population;
+    int job;
+};
 
 
 struct position
