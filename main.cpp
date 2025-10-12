@@ -16,7 +16,7 @@ config read_config();
 
 vector<vector<zone*>> read_layout(const string region);
 
-void print_layout(const vector<vector<zone>>& grid);
+void print_layout(const vector<vector<zone*>>& grid);
 
 
 config read_config()
@@ -177,26 +177,26 @@ vector<vector<zone*>> read_layout(const string region)
 
 
 // Printing the layout. The zones are seperated by single space. Can be changed easily for better visualization.
-void print_layout(const vector<vector<zone>>& grid)
+void print_layout(const vector<vector<zone*>>& grid)
 {   
     string space = " "; //Change space value for adjusting the space between zone cells.
 
 
-    for (vector<vector<zone>>::const_iterator row = grid.begin(); row != grid.end(); row++)
+    for (vector<vector<zone*>>::const_iterator row = grid.begin(); row != grid.end(); row++)
     {
-        for (vector<zone>::const_iterator cell = row->begin(); cell != row->end(); cell++)
+        for (vector<zone*>::const_iterator cell = row->begin(); cell != row->end(); cell++)
         {   
             // Show letter if population = 0 otherwise show the populatioin for R, I, and C. Everything else, show the type.
 
-            if ((cell->type == 'R' || cell->type == 'I' || cell->type == 'C') && cell->population == 0) {
-                cout << cell->type << space;
+            if (((*cell)->type == "R" || (*cell)->type == "I" || (*cell)->type == "C") && (*cell)->getPopulation() == 0) {
+                cout << (*cell)->type << space;
             }
-            else if ((cell->type == 'R' || cell->type == 'I' || cell->type == 'C') && cell->population > 0){
-                cout << cell->population << space;
+            else if (((*cell)->type == "R" || (*cell)->type == "I" || (*cell)->type == "C") && (*cell)->getPopulation() > 0){
+                cout << (*cell)->type << space;
             }
             else {
 
-                cout << cell->type << space;
+                cout << (*cell)->type << space;
             }
         }
 
