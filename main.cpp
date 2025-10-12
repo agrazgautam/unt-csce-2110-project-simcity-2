@@ -14,7 +14,7 @@ using namespace std;
 
 config read_config();
 
-vector<vector<zone>> read_layout(const string region);
+vector<vector<zone*>> read_layout(const string region);
 
 void print_layout(const vector<vector<zone>>& grid);
 
@@ -88,9 +88,9 @@ config read_config()
 
 // Reading the layout file in csv format.
 
-vector<vector<zone>> read_layout(const string region)
+vector<vector<zone*>> read_layout(const string region)
 {   
-    vector<vector<zone>> grid;
+    vector<vector<zone*>> grid;
 
     ifstream regionLayout (region);
 
@@ -111,20 +111,60 @@ vector<vector<zone>> read_layout(const string region)
     string line;
 
     while (getline(regionLayout, line)) {
-        vector<zone> row;
+        vector<zone*> row;
         string layout;
         stringstream ss(line);
 
         while (getline(ss, layout, ',')) {
-            zone cell;
-            cell.type = toupper(layout[0]);   // First character of cell
-            if (isspace(cell.type) || cell.type == '\0') {cell.type = ' ';} // Converts all whitespace to space
-            cell.population = 0;
-            cell.pollution = 0;
-            cell.goods = 0;
-            cell.job = 0;
-            cell.count = 1;
-            row.push_back(cell);
+            string type = capitalizeString(layout); // Takes layout type as string and capitalizes
+
+            type = whiteSpaceString(type); // Converts all whitespace and null character to space
+
+            if (type == "C")
+            {
+                commercial* cell = new commercial();
+                cell->type = type;
+                cell->pollution = 0;
+                cell->count = 1;
+                cell->population = 0;
+                cell->goods = 0;
+                cell->job = 0;
+
+                row.push_back(cell);
+            }
+            else if (type == "I")
+            {
+                industrial* cell = new industrial();
+                cell->type = type;
+                cell->pollution = 0;
+                cell->count = 1;
+                cell->population = 0;
+                cell->goods = 0;
+                cell->job = 0;
+
+                row.push_back(cell);
+
+            }
+            else if (type == "R")
+            {
+                residential* cell = new residential();
+                cell->type = type;
+                cell->pollution = 0;
+                cell->count = 1;
+                cell->population = 0;
+                cell->job = 0;
+
+                row.push_back(cell);
+            }
+            else
+            {
+                zone* cell = new zone();
+                cell->type = type;
+                cell->pollution = 0;
+                cell->count = 1;
+
+                row.push_back(cell);
+            }
         }
         grid.push_back(row);
     }
@@ -181,7 +221,7 @@ int main()
 
     if (configData.limit == -1 || configData.rate == -1){cout << "Error reading the config file." << endl; return -1;}
 
-    vector<vector<zone>> grid = read_layout(configData.layout);
+    vector<vector<zone*>> grid = read_layout(configData.layout);
 
     if (grid.size() == 0) {cout <<"The Region Layout file could not be loaded properly." << endl; return -1;}
 
