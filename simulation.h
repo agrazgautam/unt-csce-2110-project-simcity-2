@@ -49,7 +49,7 @@ class zone // Base Class
         int pollution;
         int count;
         
-
+    virtual void derivedClassIdentifier ();
     zone operator+ (const zone& other);
 };
 
@@ -61,6 +61,8 @@ class commercial : public zone
     int population;
     int goods;
     int job;
+
+    void derivedClassIdentifier ();
 };
 
 
@@ -76,6 +78,8 @@ class industrial : public zone
         The industrial population provides goods to the commercial zones, at a rate of one good per population
         Only industrial type produces pollution. But it spreades across.
     */
+
+    void derivedClassIdentifier ();
 };
 
 
@@ -85,7 +89,12 @@ class residential : public zone
     residential();
     int population;
     int job;
+
+    void derivedClassIdentifier ();
 };
+
+
+/**********************************************************************************************************************************************************/
 
 
 struct position
