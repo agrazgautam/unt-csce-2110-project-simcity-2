@@ -142,7 +142,7 @@ position largest(const vector<vector<zone*>>& grid, const string& type); // It w
 zone* available(const vector<vector<zone*>>& grid, const string& type);
 
 
-zone adjacent(const vector<vector<zone>>& grid, const position& cell, const char& type);
+zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type);
 
 zone selectRegion(const vector<vector<zone>>& grid, const position& cell, const char& type);
 

@@ -419,7 +419,7 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
                 // The following condition can be used but unnecessary as operator + handles null cases during overloading
                 // However, total must be after (*cell) as total will have cell's derived class
                 // if (total == nullptr) {total = (*cell)->clone();}
-                
+
                 total = *(*cell) + total;
 
             }
@@ -431,11 +431,9 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
 }
 
 // This function will return the total values of the adjacent cells from a given position
-zone adjacent(const vector<vector<zone>>& grid, const position& cell, const char& type)
+zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type)
 {
-    zone adjacentCell;
-    adjacentCell.type = type;
-
+    zone* adjacentCell = nullptr;
 
 
     for (int row = (cell.row - 1); row <= (cell.row + 1); row++)
@@ -448,9 +446,9 @@ zone adjacent(const vector<vector<zone>>& grid, const position& cell, const char
 
             if ((row == cell.row )&& (col == cell.col)){continue;}
 
-            if (grid.at(row).at(col).type == type)
+            if (grid.at(row).at(col)->type == type)
             {
-                adjacentCell = adjacentCell + grid.at(row).at(col);
+                adjacentCell = *(grid.at(row).at(col)) + adjacentCell;
             }
 
         }
