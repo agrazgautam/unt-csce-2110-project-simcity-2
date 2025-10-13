@@ -15,12 +15,12 @@ Industrial
 
 */
 
-void updateIndustrial(vector<vector<zone>>& grid, bool& state)
+void updateIndustrial(vector<vector<zone*>>& grid, bool& state)
 {   
     state = false;
 
-    position largestCell = largest(grid, 'I');
-    position largestAdjacentCell = largestAdjacent(grid, 'I');
+    position largestCell = largest(grid, "I");
+    position largestAdjacentCell = largestAdjacent(grid, "I");
     position cell;
 
     
@@ -49,7 +49,7 @@ void updateIndustrial(vector<vector<zone>>& grid, bool& state)
             
             cell.col = col;
 
-            if (grid.at(row).at(col).type == 'I')
+            if (grid.at(row).at(col)->type == "I")
             {
                 updateIndustrialCondition(grid, cell, state);
 
@@ -66,49 +66,55 @@ void updateIndustrial(vector<vector<zone>>& grid, bool& state)
 }
 
 // Update the values according to given instruction
-void updateIndustrialCondition(vector<vector<zone>>& grid, const position& cell, bool& state)
+void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell, bool& state)
 {   
-    zone worker = available(grid, 'R');
+    zone* worker = available(grid, "R"); // Returns pointer to Residential class
 
-    zone update;
-    update.type = 'R';
-    update.job = -worker.job;
+    zone* update = new residential();
+    update->type = "R";
+    update->setJob(-worker->getJob());
 
-    int population = grid.at(cell.row).at(cell.col).population;
+    int population = grid.at(cell.row).at(cell.col)->getPopulation();
 
     switch (population)
 
     {
     case 0:
-        if ((adjacent(grid, cell, 'T').count > 0 || adjacent(grid, cell, '#').count > 0) && worker.job >= 2)
+        if ((adjacent(grid, cell, "T")->count > 0 || adjacent(grid, cell, "#")->count > 0) && worker->getJob() >= 2)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).pollution = grid.at(cell.row).at(cell.col).pollution + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->pollution = grid.at(cell.row).at(cell.col)->pollution + 1;
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             updatePollution(grid, cell);
 
-            updateAvailableZone(grid, update, 'R');
+            updateAvailableZone(grid, update, "R");
+
+            delete [] update;
+            delete[] worker;
 
             return;
 
         }
 
-        else if (adjacent(grid, cell, 'I').count >= 1 && adjacent(grid, cell, 'I').population >= 1 && worker.job >= 2)
+        else if (adjacent(grid, cell, "I")->count >= 1 && adjacent(grid, cell, "I")->getPopulation() >= 1 && worker->getJob() >= 2)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).pollution = grid.at(cell.row).at(cell.col).pollution + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->pollution = grid.at(cell.row).at(cell.col)->pollution + 1;
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             updatePollution(grid, cell);
-            
-            updateAvailableZone(grid, update, 'R');
+
+            updateAvailableZone(grid, update, "R");
+
+            delete [] update;
+            delete[] worker;
 
             return;
 
@@ -120,18 +126,21 @@ void updateIndustrialCondition(vector<vector<zone>>& grid, const position& cell,
     
     case 1:
 
-        if (adjacent(grid, cell, 'I').count >= 2 && adjacent(grid, cell, 'I').population >= 1 && worker.job >= 2)
+        if (adjacent(grid, cell, "I")->count >= 2 && adjacent(grid, cell, "I")->getPopulation() >= 1 && worker->getJob() >= 2)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).pollution = grid.at(cell.row).at(cell.col).pollution + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->pollution = grid.at(cell.row).at(cell.col)->pollution + 1;
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             updatePollution(grid, cell);
-            
-            updateAvailableZone(grid, update, 'R');
+
+            updateAvailableZone(grid, update, "R");
+
+            delete [] update;
+            delete[] worker;
 
             return;
 
@@ -142,18 +151,21 @@ void updateIndustrialCondition(vector<vector<zone>>& grid, const position& cell,
 
     case 2:
 
-        if (adjacent(grid, cell, 'I').count >= 4 && adjacent(grid, cell, 'I').population >= 2 && worker.job >= 2)
+        if (adjacent(grid, cell, "I")->count >= 4 && adjacent(grid, cell, "I")->getPopulation() >= 2 && worker->getJob() >= 2)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).pollution = grid.at(cell.row).at(cell.col).pollution + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->pollution = grid.at(cell.row).at(cell.col)->pollution + 1;
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             updatePollution(grid, cell);
-            
-            updateAvailableZone(grid, update, 'R');
+
+            updateAvailableZone(grid, update, "R");
+
+            delete [] update;
+            delete[] worker;
 
             return;
 
@@ -167,6 +179,9 @@ void updateIndustrialCondition(vector<vector<zone>>& grid, const position& cell,
     break;
 
     }
+
+    delete [] update;
+    delete[] worker;
 
     return;
 
