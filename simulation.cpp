@@ -732,7 +732,7 @@ string capitalizeString(const string text)
 {
     string value = text;
 
-    for (int i = 0; i < text.length(); i++)
+    for (unsigned long int i = 0; i < text.length(); i++)
     {
         value[i] = toupper(text[i]);
     }
@@ -744,7 +744,7 @@ string whiteSpaceString(const string text)
 {
     string value = text;
 
-    for (int i = 0; i < text.length(); i++)
+    for (unsigned long int i = 0; i < text.length(); i++)
     {
         if (isspace(value[i]) || value[i] == '\0') {value[i] = ' ';}
     }
