@@ -609,11 +609,10 @@ void updateAvailableZone(vector<vector<zone>>& grid, zone cell, const char& type
 }
 
 // This function will return the total values of and adjacent region for a given position
-zone selectRegion(const vector<vector<zone>>& grid, const position& cell, const char& type)
+zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type)
 {
 
-    zone adjacentCell;
-    adjacentCell.type = type;
+    zone* adjacentCell = nullptr;
 
 
 
@@ -625,9 +624,9 @@ zone selectRegion(const vector<vector<zone>>& grid, const position& cell, const 
         {
             if ((col < 0) || ( col > (static_cast<int>(grid.at(row).size())-1) ) ) {continue;}
 
-            if (grid.at(row).at(col).type == type)
+            if (grid.at(row).at(col)->type == type)
             {
-                adjacentCell = adjacentCell + grid.at(row).at(col);
+                adjacentCell = *(grid.at(row).at(col)) + adjacentCell;
             }
 
         }
