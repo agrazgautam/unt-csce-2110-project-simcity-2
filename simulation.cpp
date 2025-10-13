@@ -493,9 +493,9 @@ position largestAdjacent(const vector<vector<zone*>>& grid, const string& type)
 }
 
 // This function will update the pollution of adjacent cells for a given position
-void updatePollution(vector<vector<zone>>& grid, const position& cell)
+void updatePollution(vector<vector<zone*>>& grid, const position& cell)
 {   
-    int pollution = grid.at(cell.row).at(cell.col).pollution;
+    int pollution = grid.at(cell.row).at(cell.col)->pollution;
 
     for (int row = (cell.row - 1); row <= (cell.row + 1); row++)
     {
@@ -507,9 +507,9 @@ void updatePollution(vector<vector<zone>>& grid, const position& cell)
 
             if ((row == cell.row) && (col == cell.col)){continue;}
 
-            grid.at(row).at(col).pollution = pollution -1;
+            grid.at(row).at(col)->pollution = pollution -1;
 
-            if (grid.at(row).at(col).pollution < 0) {grid.at(row).at(col).pollution = 0;}
+            if (grid.at(row).at(col)->pollution < 0) {grid.at(row).at(col)->pollution = 0;}
 
         }
     }
