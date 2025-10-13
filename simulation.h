@@ -146,7 +146,7 @@ zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const st
 
 zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type);
 
-position largestAdjacent(const vector<vector<zone>>& grid, const char& type); // Returns the position of the largest adjacent total population
+position largestAdjacent(const vector<vector<zone*>>& grid, const string& type); // Returns the position of the largest adjacent total population
 
 
 void updatePollution(vector<vector<zone>>& grid, const position& cell);

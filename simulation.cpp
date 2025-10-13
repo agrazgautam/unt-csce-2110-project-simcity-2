@@ -459,11 +459,11 @@ zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const st
 
 
 // This function will return the x,y coordinate of the value with largest adjacent population. If the value is 0 or the type does not exist, it will return negative.
-position largestAdjacent(const vector<vector<zone>>& grid, const char& type)
+position largestAdjacent(const vector<vector<zone*>>& grid, const string& type)
 {
     position cell, largestCell;
     int population = 0;
-    zone largestAdjacent;
+    zone* largestAdjacent = nullptr;
 
     for (size_t row = 0; row < grid.size(); row++)
     {
@@ -473,11 +473,11 @@ position largestAdjacent(const vector<vector<zone>>& grid, const char& type)
         {   
             cell.col = col;
 
-            if (grid.at(row).at(col).type == type)
+            if (grid.at(row).at(col)->type == type)
             {
                 largestAdjacent = adjacent(grid, cell, type);
 
-                if (largestAdjacent.population > population)
+                if (largestAdjacent != nullptr && largestAdjacent->getPopulation() > population)
                 {
                     largestCell = cell;
                 }
