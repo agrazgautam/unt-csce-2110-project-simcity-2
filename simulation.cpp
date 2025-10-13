@@ -57,7 +57,7 @@ int zone::getPopulation ()
 
 zone* zone::operator+ (zone* other)
 {
-    if (type != other->type)
+    if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
@@ -126,7 +126,7 @@ int commercial::getPopulation()
 
 zone* commercial::operator+ (zone* other)
 {
-    if (type != other->type && other != nullptr)
+    if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
@@ -225,7 +225,7 @@ int industrial::getPopulation()
 
 zone* industrial::operator+ (zone* other)
 {
-    if (type != other->type && other != nullptr)
+    if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
@@ -319,7 +319,7 @@ int residential::getPopulation()
 
 zone* residential::operator+ (zone* other)
 {
-    if (type != other->type && other != nullptr)
+    if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
@@ -415,9 +415,11 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
         for (vector<zone*>::const_iterator cell = row->begin(); cell != row->end(); cell++)
         { 
             if ((*cell)->type == type)
-            {
-                if (total == nullptr) {total = (*cell)->clone();}
-                total = (*total) + (*cell);
+            {   
+                // The following condition can be used but unnecessary as operator + handles null cases during overloading
+                // However, total must be after (*cell) as total will have cell's derived class
+                // if (total == nullptr) {total = (*cell)->clone();}
+                total = *(*cell) + total;
 
             }
 
