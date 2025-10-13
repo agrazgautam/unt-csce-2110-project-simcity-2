@@ -28,12 +28,12 @@ Residential
 
 */
 
-void updateResidential(vector<vector<zone>>& grid, bool& state)
+void updateResidential(vector<vector<zone*>>& grid, bool& state)
 {   
     state = false;
 
-    position largestCell = largest(grid, 'R');
-    position largestAdjacentCell = largestAdjacent(grid, 'R');
+    position largestCell = largest(grid, "R");
+    position largestAdjacentCell = largestAdjacent(grid, "R");
     position cell;
 
     
@@ -62,7 +62,7 @@ void updateResidential(vector<vector<zone>>& grid, bool& state)
             
             cell.col = col;
 
-            if (grid.at(row).at(col).type == 'R')
+            if (grid.at(row).at(col)->type == "R")
             {
                 updateResidentialCondition(grid, cell, state);
 
@@ -79,32 +79,32 @@ void updateResidential(vector<vector<zone>>& grid, bool& state)
 }
 
 // Update the values according to given instruction
-void updateResidentialCondition(vector<vector<zone>>& grid, const position& cell, bool& state)
+void updateResidentialCondition(vector<vector<zone*>>& grid, const position& cell, bool& state)
 {   
 
-    int population = grid.at(cell.row).at(cell.col).population;
+    int population = grid.at(cell.row).at(cell.col)->getPopulation();
 
     switch (population)
 
     {
     case 0:
-        if ((adjacent(grid, cell, 'T').count > 0) || (adjacent(grid, cell, '#').count > 0))
+        if ((adjacent(grid, cell, "T")->count > 0) || (adjacent(grid, cell, "#")->count > 0))
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             return;
 
         }
 
-        else if (adjacent(grid, cell, 'R').count >= 1 && adjacent(grid, cell, 'R').population >= 1)
+        else if (adjacent(grid, cell, "R")->count >= 1 && adjacent(grid, cell, "R")->getPopulation() >= 1)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             return;
 
@@ -116,12 +116,12 @@ void updateResidentialCondition(vector<vector<zone>>& grid, const position& cell
     
     case 1:
 
-        if (adjacent(grid, cell, 'R').count >= 2 && adjacent(grid, cell, 'R').population >= 1)
+        if (adjacent(grid, cell, "R")->count >= 2 && adjacent(grid, cell, "R")->getPopulation() >= 1)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
             return;
 
@@ -132,45 +132,45 @@ void updateResidentialCondition(vector<vector<zone>>& grid, const position& cell
 
     case 2:
 
-        if (adjacent(grid, cell, 'R').count >= 4 && adjacent(grid, cell, 'R').population >= 2)
-            {
-                state = true;
-                grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-                grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-                grid.at(cell.row).at(cell.col).count = 1;
+        if (adjacent(grid, cell, "R")->count >= 4 && adjacent(grid, cell, "R")->getPopulation() >= 2)
+        {
+            state = true;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
-                return;
+            return;
 
-            }
+        }
     break;
 
 
     
     case 3:
-        if (adjacent(grid, cell, 'R').count >= 6 && adjacent(grid, cell, 'R').population >= 3)
-            {
-                state = true;
-                grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-                grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-                grid.at(cell.row).at(cell.col).count = 1;
+        if (adjacent(grid, cell, "R")->count >= 6 && adjacent(grid, cell, "R")->getPopulation() >= 3)
+        {
+            state = true;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
-                return;
+            return;
 
-            }
+        }
     break;
 
     
     case 4:
-        if (adjacent(grid, cell, 'R').count >= 8 && adjacent(grid, cell, 'R').population >= 4)
-            {
-                state = true;
-                grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-                grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + 1;
-                grid.at(cell.row).at(cell.col).count = 1;
+        if (adjacent(grid, cell, "R")->count >= 8 && adjacent(grid, cell, "R")->getPopulation() >= 4)
+        {
+            state = true;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + 1);
+            grid.at(cell.row).at(cell.col)->count = 1;
 
-                return;
+            return;
 
-            }
+        }
     break;
 
 
