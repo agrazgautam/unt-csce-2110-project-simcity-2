@@ -111,7 +111,6 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
 
             delete [] update;
 
-            return;
 
         }
 
@@ -137,7 +136,6 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
 
             delete [] update;
 
-            return;
 
         }
 
@@ -169,7 +167,6 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
 
             delete [] update;
 
-            return;
 
         }
 
