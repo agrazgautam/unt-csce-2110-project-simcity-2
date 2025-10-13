@@ -419,6 +419,7 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
                 // The following condition can be used but unnecessary as operator + handles null cases during overloading
                 // However, total must be after (*cell) as total will have cell's derived class
                 // if (total == nullptr) {total = (*cell)->clone();}
+                
                 total = *(*cell) + total;
 
             }
