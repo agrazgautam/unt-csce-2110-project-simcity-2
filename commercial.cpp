@@ -25,12 +25,12 @@ Commercial
 // If a cell is changed state will return true, otherwise false.
 
 
-void updateCommercial(vector<vector<zone>>& grid, bool& state)
+void updateCommercial(vector<vector<zone*>>& grid, bool& state)
 {   
     state = false;
 
-    position largestCell = largest(grid, 'C');
-    position largestAdjacentCell = largestAdjacent(grid, 'C');
+    position largestCell = largest(grid, "C");
+    position largestAdjacentCell = largestAdjacent(grid, "C");
     position cell;
 
     
@@ -60,7 +60,7 @@ void updateCommercial(vector<vector<zone>>& grid, bool& state)
             
             cell.col = col;
 
-            if (grid.at(row).at(col).type == 'C')
+            if (grid.at(row).at(col)->type == "C")
             {
                 updateCommercialCondition(grid, cell, state);
 
