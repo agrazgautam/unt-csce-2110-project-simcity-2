@@ -65,6 +65,14 @@ int zone::getJob()
 }
 
 
+void zone::setPopulation(int val)
+{
+// Here, this function does nothing. This is just for updating values for derived classes
+}
+void zone::setGoods(int val){}
+void zone::setJob(int val){}
+
+
 zone* zone::operator+ (zone* other)
 {
     if (other != nullptr && type != other->type)
@@ -141,6 +149,22 @@ int commercial::getGoods()
 int commercial::getJob()
 {
     return job;
+}
+
+
+void commercial::setPopulation(int val)
+{
+    population = val;
+}
+
+void commercial::setGoods(int val)
+{
+    goods = val;
+}
+
+void commercial::setJob(int val)
+{
+    job = val;
 }
 
 
@@ -252,6 +276,22 @@ int industrial::getJob()
 }
 
 
+void industrial::setPopulation(int val)
+{
+    population = val;
+}
+
+void industrial::setGoods(int val)
+{
+    goods = val;
+}
+
+void industrial::setJob(int val)
+{
+    job = val;
+}
+
+
 
 zone* industrial::operator+ (zone* other)
 {
@@ -350,6 +390,21 @@ int residential::getJob()
 {
     return job;
 }
+
+
+
+void residential::setPopulation(int val)
+{
+    population = val;
+}
+
+
+void residential::setJob(int val)
+{
+    job = val;
+}
+
+
 
 zone* residential::operator+ (zone* other)
 {
@@ -553,7 +608,7 @@ void updatePollution(vector<vector<zone*>>& grid, const position& cell)
 }
 
 // It willl update the values for available zones
-void updateAvailableZone(vector<vector<zone*>>& grid, zone cell, const string& type)
+void updateAvailableZone(vector<vector<zone*>>& grid, zone* cell, const string& type)
 {
 
     for (size_t row = 0; row < grid.size(); row++)
@@ -561,72 +616,72 @@ void updateAvailableZone(vector<vector<zone*>>& grid, zone cell, const string& t
 
         for (size_t col = 0; col < grid.at(row).size(); col++)
         {   
-            if ((cell.getPopulation() == 0) && (cell.pollution == 0) && (cell.getGoods() == 0) && (cell.getJob() == 0)) {return;}
+            if ((cell->getPopulation() == 0) && (cell->pollution == 0) && (cell->getGoods() == 0) && (cell->getJob() == 0)) {return;}
 
 
             if (grid.at(row).at(col)->type == type)
             {
 
-                if (grid.at(row).at(col)->getPopulation() + cell.getPopulation() < 0)
+                if (grid.at(row).at(col)->getPopulation() + cell->getPopulation() < 0)
                 {
     
-                    cell.population = cell.population + grid.at(row).at(col).population;
-                    grid.at(row).at(col).population = 0;
+                    cell->setPopulation(cell->getPopulation() + grid.at(row).at(col)->getPopulation());
+                    grid.at(row).at(col)->setPopulation(0);
                 }
 
                 else
                 {
-                    grid.at(row).at(col).population = grid.at(row).at(col).population + cell.population;
-                    cell.population = 0;
+                    grid.at(row).at(col)->setPopulation(grid.at(row).at(col)->getPopulation() + cell->getPopulation());
+                    cell->setPopulation(0);
 
                 }
                 ///////////////////////////////////////////////////////////////
 
 
-                if (grid.at(row).at(col).pollution + cell.pollution < 0)
+                if (grid.at(row).at(col)->pollution + cell->pollution < 0)
                 {
     
-                    cell.pollution = cell.pollution + grid.at(row).at(col).pollution;
-                    grid.at(row).at(col).pollution = 0;
+                    cell->pollution = cell->pollution + grid.at(row).at(col)->pollution;
+                    grid.at(row).at(col)->pollution = 0;
                 }
                 
                 else
                 {
-                    grid.at(row).at(col).pollution = grid.at(row).at(col).pollution + cell.pollution;
-                    cell.pollution = 0;
+                    grid.at(row).at(col)->pollution = grid.at(row).at(col)->pollution + cell->pollution;
+                    cell->pollution = 0;
 
                 }
                 ///////////////////////////////////////////////////////////////////
 
 
-                if (grid.at(row).at(col).goods + cell.goods < 0)
+                if (grid.at(row).at(col)->getGoods() + cell->getGoods() < 0)
                 {
     
-                    cell.goods = cell.goods + grid.at(row).at(col).goods;
-                    grid.at(row).at(col).goods = 0;
+                    cell->setGoods(cell->getGoods() + grid.at(row).at(col)->getGoods());
+                    grid.at(row).at(col)->setGoods(0);
                 }
                 
                 else
                 {
-                    grid.at(row).at(col).goods = grid.at(row).at(col).goods + cell.goods;
-                    cell.goods = 0;
+                    grid.at(row).at(col)->setGoods( grid.at(row).at(col)->getGoods() + cell->getGoods());
+                    cell->setGoods(0);
 
                 }
                 ///////////////////////////////////////////////////////////////////
 
 
 
-                if (grid.at(row).at(col).job + cell.job < 0)
+                if (grid.at(row).at(col)->getJob() + cell->getJob() < 0)
                 {
     
-                    cell.job = cell.job + grid.at(row).at(col).job;
-                    grid.at(row).at(col).job = 0;
+                    cell->setJob( cell->getJob() + grid.at(row).at(col)->getJob());
+                    grid.at(row).at(col)->setJob(0);
                 }
                 
                 else
                 {
-                    grid.at(row).at(col).job = grid.at(row).at(col).job + cell.job;
-                    cell.job = 0;
+                    grid.at(row).at(col)->setJob(grid.at(row).at(col)->getJob() + cell->getJob());
+                    cell->setJob(0);
 
                 }
                 ///////////////////////////////////////////////
