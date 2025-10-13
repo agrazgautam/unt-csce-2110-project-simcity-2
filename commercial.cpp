@@ -77,51 +77,65 @@ void updateCommercial(vector<vector<zone*>>& grid, bool& state)
 }
 
 // Update the values according to given instruction
-void updateCommercialCondition(vector<vector<zone>>& grid, const position& cell, bool& state)
+void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell, bool& state)
 {   
-    zone worker = available(grid, 'R');
-    zone goods = available(grid, 'I');
-    zone update;
+    zone* worker = available(grid, "R"); // This will return Residential type class pointer
+    zone* goods = available(grid, "I"); // This will return Industrial type class pointer
+    zone* update = nullptr;
 
-    int population = grid.at(cell.row).at(cell.col).population;
+    int population = grid.at(cell.row).at(cell.col)->getPopulation();
 
     switch (population)
 
     {
     case 0:
-        if ((adjacent(grid, cell, 'T').count > 0 || adjacent(grid, cell, '#').count > 0) && worker.job >= 1 && goods.goods >= 1)
+        if ((adjacent(grid, cell, "T")->count > 0 || adjacent(grid, cell, "#")->count > 0) && worker->getJob() >= 1 && goods->getGoods() >= 1)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + goods.goods;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + goods->getGoods());
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->count = 1;
+            
 
-            update.job = -worker.job;
-            updateAvailableZone(grid, update, 'R');
+            update = new residential();
+            update->setJob(-worker->getJob());
+            updateAvailableZone(grid, update, "R");
 
-            update.job = 0;
-            update.goods = -goods.goods;
-            updateAvailableZone(grid, update, 'I');
+            delete [] update;
+
+            update = new industrial();
+            update->setJob(0);
+            update->setGoods(-goods->getGoods());
+            updateAvailableZone(grid, update, "I");
+
+            delete [] update;
 
             return;
 
         }
 
-        else if (adjacent(grid, cell, 'C').count >= 1 && adjacent(grid, cell, 'C').population >= 1 && worker.job >= 1 && goods.goods >= 1)
+        else if (adjacent(grid, cell, "C")->count >= 1 && adjacent(grid, cell, "C")->getPopulation() >= 1 && worker->getJob() >= 1 && goods->getGoods() >= 1)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + goods.goods;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + goods->getGoods());
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->count = 1;
+            
 
-            update.job = -worker.job;
-            updateAvailableZone(grid, update, 'R');
+            update = new residential();
+            update->setJob(-worker->getJob());
+            updateAvailableZone(grid, update, "R");
 
-            update.job = 0;
-            update.goods = -goods.goods;
-            updateAvailableZone(grid, update, 'I');
+            delete [] update;
+
+            update = new industrial();
+            update->setJob(0);
+            update->setGoods(-goods->getGoods());
+            updateAvailableZone(grid, update, "I");
+
+            delete [] update;
 
             return;
 
@@ -133,20 +147,27 @@ void updateCommercialCondition(vector<vector<zone>>& grid, const position& cell,
     
     case 1:
 
-        if (adjacent(grid, cell, 'C').count >= 2 && adjacent(grid, cell, 'C').population >= 1 && worker.job >= 1 && goods.goods >= 1)
+        if (adjacent(grid, cell, "C")->count >= 2 && adjacent(grid, cell, "C")->getPopulation() >= 1 && worker->getJob() >= 1 && goods->getGoods() >= 1)
         {
             state = true;
-            grid.at(cell.row).at(cell.col).population = grid.at(cell.row).at(cell.col).population + 1;
-            grid.at(cell.row).at(cell.col).goods = grid.at(cell.row).at(cell.col).goods + goods.goods;
-            grid.at(cell.row).at(cell.col).job = grid.at(cell.row).at(cell.col).job + worker.job;
-            grid.at(cell.row).at(cell.col).count = 1;
+            grid.at(cell.row).at(cell.col)->setPopulation(grid.at(cell.row).at(cell.col)->getPopulation() + 1);
+            grid.at(cell.row).at(cell.col)->setGoods(grid.at(cell.row).at(cell.col)->getGoods() + goods->getGoods());
+            grid.at(cell.row).at(cell.col)->setJob(grid.at(cell.row).at(cell.col)->getJob() + worker->getJob());
+            grid.at(cell.row).at(cell.col)->count = 1;
+            
 
-            update.job = -worker.job;
-            updateAvailableZone(grid, update, 'R');
+            update = new residential();
+            update->setJob(-worker->getJob());
+            updateAvailableZone(grid, update, "R");
 
-            update.job = 0;
-            update.goods = -goods.goods;
-            updateAvailableZone(grid, update, 'I');
+            delete [] update;
+
+            update = new industrial();
+            update->setJob(0);
+            update->setGoods(-goods->getGoods());
+            updateAvailableZone(grid, update, "I");
+
+            delete [] update;
 
             return;
 
@@ -159,6 +180,9 @@ void updateCommercialCondition(vector<vector<zone>>& grid, const position& cell,
     break;
 
     }
+
+    delete [] worker;
+    delete [] goods;
 
     return;
 
