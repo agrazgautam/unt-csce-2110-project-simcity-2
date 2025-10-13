@@ -274,8 +274,8 @@ int main()
 
 
         cout << "Time Step: " << configData.timestep << endl
-        << "Available Workers: " << available(grid, 'R').job << endl
-        << "Available Goods: " << available(grid, 'I').goods << endl;
+        << "Available Workers: " << available(grid, "R")->getJob() << endl
+        << "Available Goods: " << available(grid, "I")->getGoods() << endl;
         
         print_layout(grid);
         this_thread::sleep_for(chrono::seconds(configData.rate));
@@ -285,15 +285,15 @@ int main()
 
 
     cout<< "Final State: " << endl
-        << "Total Population: " << available(grid, 'C').population + available(grid, 'I').population + available(grid, 'R').population << endl
-        << "Commercial Population: " << available(grid, 'C').population << endl
-        << "Industrial Population: " << available(grid, 'I').population << endl
-        << "Residential Population: " << available(grid, 'R').population << endl
-        << "Total Pollution: " << available(grid, 'C').pollution + available(grid, 'I').pollution + available(grid, 'R').pollution + available(grid, '-').pollution +
-        available(grid, 'T').pollution + available(grid, '#').pollution + available(grid, 'P').pollution + available(grid, ' ').pollution << endl
-        << "Commercial Pollution: " << available(grid, 'C').pollution << endl
-        << "Industrial Pollution: " << available(grid, 'I').pollution << endl
-        << "Residential Pollution: " << available(grid, 'R').pollution << endl;
+        << "Total Population: " << available(grid, "C")->getPopulation() + available(grid, "I")->getPopulation() + available(grid, "R")->getPopulation() << endl
+        << "Commercial Population: " << available(grid, "C")->getPopulation() << endl
+        << "Industrial Population: " << available(grid, "I")->getPopulation() << endl
+        << "Residential Population: " << available(grid, "R")->getPopulation() << endl
+        << "Total Pollution: " << available(grid, "C")->pollution + available(grid, "I")->pollution + available(grid, "R")->pollution + available(grid, "-")->pollution +
+        available(grid, "T")->pollution + available(grid, "#")->pollution + available(grid, "P")->pollution + available(grid, " ")->pollution << endl
+        << "Commercial Pollution: " << available(grid, "C")->pollution << endl
+        << "Industrial Pollution: " << available(grid, "I")->pollution << endl
+        << "Residential Pollution: " << available(grid, "R")->pollution << endl;
         
     
     print_layout(grid);
@@ -350,15 +350,15 @@ int main()
                 }
 
 
-                cout << "Total Population of the Area: " << selectRegion(grid, cell, 'C').population + selectRegion(grid, cell, 'I').population + selectRegion(grid, cell, 'R').population << endl
-                << "Commercial Population of the Area: " << selectRegion(grid, cell, 'C').population << endl
-                << "Industrial Population of the Area: " << selectRegion(grid, cell, 'I').population << endl
-                << "Residential Population of the Area: " << selectRegion(grid, cell, 'R').population << endl
-                << "Total Pollution of the Area: " << selectRegion(grid, cell, 'C').pollution + selectRegion(grid, cell, 'I').pollution + selectRegion(grid, cell, 'R').pollution + selectRegion(grid, cell, '-').pollution +
-                selectRegion(grid, cell, 'T').pollution + selectRegion(grid, cell, '#').pollution + selectRegion(grid, cell, 'P').pollution + selectRegion(grid, cell, ' ').pollution << endl
-                << "Commercial Pollution of the Area: " << selectRegion(grid, cell, 'C').pollution << endl
-                << "Industrial Pollution of the Area: " << selectRegion(grid, cell, 'I').pollution << endl
-                << "Residential Pollution of the Area: " << selectRegion(grid, cell, 'R').pollution << endl;
+                cout << "Total Population of the Area: " << selectRegion(grid, cell, "C")->getPopulation() + selectRegion(grid, cell, "I")->getPopulation() + selectRegion(grid, cell, "R")->getPopulation() << endl
+                << "Commercial Population of the Area: " << selectRegion(grid, cell, "C")->getPopulation() << endl
+                << "Industrial Population of the Area: " << selectRegion(grid, cell, "I")->getPopulation() << endl
+                << "Residential Population of the Area: " << selectRegion(grid, cell, "R")->getPopulation() << endl
+                << "Total Pollution of the Area: " << selectRegion(grid, cell, "C")->pollution + selectRegion(grid, cell, "I")->pollution + selectRegion(grid, cell, "R")->pollution + selectRegion(grid, cell, "-")->pollution +
+                selectRegion(grid, cell, "T")->pollution + selectRegion(grid, cell, "#")->pollution + selectRegion(grid, cell, "P")->pollution + selectRegion(grid, cell, " ")->pollution << endl
+                << "Commercial Pollution of the Area: " << selectRegion(grid, cell, "C")->pollution << endl
+                << "Industrial Pollution of the Area: " << selectRegion(grid, cell, "I")->pollution << endl
+                << "Residential Pollution of the Area: " << selectRegion(grid, cell, "R")->pollution << endl;
 
                 cout << endl;
                 break;
