@@ -54,6 +54,16 @@ int zone::getPopulation ()
     return 0;
 }
 
+int zone::getGoods()
+{
+    return 0;
+}
+
+int zone::getJob()
+{
+    return 0;
+}
+
 
 zone* zone::operator+ (zone* other)
 {
@@ -121,6 +131,16 @@ void commercial::derivedClassIdentifier () {/* This is just for identifying deri
 int commercial::getPopulation()
 {
     return population;
+}
+
+int commercial::getGoods()
+{
+    return goods;
+}
+
+int commercial::getJob()
+{
+    return job;
 }
 
 
@@ -221,6 +241,16 @@ int industrial::getPopulation()
     return population;
 }
 
+int industrial::getGoods()
+{
+    return goods;
+}
+
+int industrial::getJob()
+{
+    return job;
+}
+
 
 
 zone* industrial::operator+ (zone* other)
@@ -316,6 +346,10 @@ int residential::getPopulation()
     return population;
 }
 
+int residential::getJob()
+{
+    return job;
+}
 
 zone* residential::operator+ (zone* other)
 {
@@ -519,7 +553,7 @@ void updatePollution(vector<vector<zone*>>& grid, const position& cell)
 }
 
 // It willl update the values for available zones
-void updateAvailableZone(vector<vector<zone>>& grid, zone cell, const char& type)
+void updateAvailableZone(vector<vector<zone*>>& grid, zone cell, const string& type)
 {
 
     for (size_t row = 0; row < grid.size(); row++)
@@ -527,13 +561,13 @@ void updateAvailableZone(vector<vector<zone>>& grid, zone cell, const char& type
 
         for (size_t col = 0; col < grid.at(row).size(); col++)
         {   
-            if ((cell.population == 0) && (cell.pollution == 0) && (cell.goods == 0) && (cell.job == 0)) {return;}
+            if ((cell.getPopulation() == 0) && (cell.pollution == 0) && (cell.getGoods() == 0) && (cell.getJob() == 0)) {return;}
 
 
-            if (grid.at(row).at(col).type == type)
+            if (grid.at(row).at(col)->type == type)
             {
 
-                if (grid.at(row).at(col).population + cell.population < 0)
+                if (grid.at(row).at(col)->getPopulation() + cell.getPopulation() < 0)
                 {
     
                     cell.population = cell.population + grid.at(row).at(col).population;

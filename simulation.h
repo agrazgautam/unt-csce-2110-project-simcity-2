@@ -54,6 +54,8 @@ class zone // Base Class
     virtual void derivedClassIdentifier ();
 
     virtual int getPopulation();
+    virtual int getGoods();
+    virtual int getJob();
 
 
     zone operator+ (const zone& other);
@@ -73,6 +75,8 @@ class commercial : public zone
     void derivedClassIdentifier () override;
 
     int getPopulation() override;
+    int getGoods() override;
+    int getJob() override;
 
     commercial operator+ (const commercial& other);
 
@@ -98,6 +102,8 @@ class industrial : public zone
     void derivedClassIdentifier () override;
 
     int getPopulation() override;
+    int getGoods() override;
+    int getJob() override;
 
     industrial operator+ (const industrial& other);
 
@@ -119,6 +125,7 @@ class residential : public zone
     residential operator+ (const residential& other);
 
     int getPopulation() override;
+    int getJob() override;
 
     zone* operator+ (zone* other) override;
 
@@ -151,7 +158,7 @@ position largestAdjacent(const vector<vector<zone*>>& grid, const string& type);
 
 void updatePollution(vector<vector<zone*>>& grid, const position& cell);
 
-void updateAvailableZone(vector<vector<zone>>& grid, zone cell, const char& type);
+void updateAvailableZone(vector<vector<zone*>>& grid, zone cell, const string& type);
 
 string capitalizeString(const string text);
 
