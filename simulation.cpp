@@ -79,6 +79,11 @@ zone* zone::clone()
 }
 
 
+
+
+
+
+
 commercial::commercial() : zone("C") // calling zone constructor
 {
     population = 0;
@@ -121,20 +126,23 @@ int commercial::getPopulation()
 
 zone* commercial::operator+ (zone* other)
 {
-    if (type != other->type)
+    if (type != other->type && other != nullptr)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
     commercial* sum = new commercial();
+
     sum->type = type;
-    sum->pollution = pollution + other->pollution;
-    sum->count = count + other->count;
+
+    
 
     commercial* d = dynamic_cast<commercial*>(other);
 
     if (d)
     {
+        sum->pollution = pollution + other->pollution;
+        sum->count = count + other->count;
         sum->population = population + d->population;
         sum->goods = goods + d->goods;
         sum->job = job + d->job;
@@ -142,6 +150,19 @@ zone* commercial::operator+ (zone* other)
         delete [] d;
 
         return sum;       
+    }
+    else
+    {
+        sum->pollution = pollution;
+        sum->count = count;
+        sum->population = population;
+        sum->goods = goods;
+        sum->job = job;
+
+        delete [] d;
+
+        return sum;
+
     }
     
     return sum;
@@ -153,6 +174,13 @@ zone* commercial::clone()
 {
     return new commercial();
 }
+
+
+
+
+
+
+
 
 
 industrial::industrial() : zone("I")
@@ -197,20 +225,21 @@ int industrial::getPopulation()
 
 zone* industrial::operator+ (zone* other)
 {
-    if (type != other->type)
+    if (type != other->type && other != nullptr)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
     industrial* sum = new industrial();
     sum->type = type;
-    sum->pollution = pollution + other->pollution;
-    sum->count = count + other->count;
+
 
     industrial* d = dynamic_cast<industrial*>(other);
 
     if (d)
     {
+        sum->pollution = pollution + other->pollution;
+        sum->count = count + other->count;
         sum->population = population + d->population;
         sum->goods = goods + d->goods;
         sum->job = job + d->job;
@@ -218,6 +247,19 @@ zone* industrial::operator+ (zone* other)
         delete [] d;
 
         return sum;       
+    }
+    else
+    {
+        sum->pollution = pollution;
+        sum->count = count;
+        sum->population = population;
+        sum->goods = goods;
+        sum->job = job;
+
+        delete [] d;
+
+        return sum;
+
     }
     
     return sum;
@@ -229,6 +271,14 @@ zone* industrial::clone()
 {
     return new industrial();
 }
+
+
+
+
+
+
+
+
 
 
 residential::residential() : zone("R")
@@ -269,26 +319,39 @@ int residential::getPopulation()
 
 zone* residential::operator+ (zone* other)
 {
-    if (type != other->type)
+    if (type != other->type && other != nullptr)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
     residential* sum = new residential();
     sum->type = type;
-    sum->pollution = pollution + other->pollution;
-    sum->count = count + other->count;
+
 
     residential* d = dynamic_cast<residential*>(other);
 
     if (d)
     {
+        sum->pollution = pollution + other->pollution;
+        sum->count = count + other->count;
         sum->population = population + d->population;
         sum->job = job + d->job;
 
         delete [] d;
 
         return sum;       
+    }
+    else
+    {
+        sum->pollution = pollution;
+        sum->count = count;
+        sum->population = population;
+        sum->job = job;
+
+        delete [] d;
+
+        return sum;
+
     }
     
     return sum;
@@ -301,6 +364,9 @@ zone* residential::clone()
 {
     return new residential();
 }
+
+
+
 
 
 /************************************************************************************************************************************************************************************************/
@@ -350,7 +416,8 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
         { 
             if ((*cell)->type == type)
             {
-                total = (*cell) + (total);
+                if (total == nullptr) {total = (*cell)->clone();}
+                total = (*total) + (*cell);
 
             }
 
