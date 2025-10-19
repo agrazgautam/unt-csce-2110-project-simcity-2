@@ -192,7 +192,7 @@ void print_layout(const vector<vector<zone*>>& grid)
                 cout << (*cell)->type << space;
             }
             else if (((*cell)->type == "R" || (*cell)->type == "I" || (*cell)->type == "C") && (*cell)->getPopulation() > 0){
-                cout << (*cell)->type << space;
+                cout << (*cell)->getPopulation() << space;
             }
             else {
 
@@ -378,7 +378,8 @@ int main()
     {
         for (vector<zone*>::iterator cell = row->begin(); cell != row->end(); cell++)
         {
-            delete [] (*cell); // Free Memory
+            delete (*cell); // Free Memory
+            *cell = nullptr;
         }
 
         row->clear();
