@@ -1,4 +1,5 @@
 #include "simulation.h"
+#include "zone.h"
 #include <vector>
 #include <stdexcept>
 #include <string>
@@ -25,125 +26,7 @@ config::config()
 
 
 
-commercial::commercial() : zone("C") // calling zone constructor
-{
-    population = 0;
-    goods = 0;
-    job = 0;
 
-}
-
-commercial::~commercial()
-{
-
-}
-
-commercial commercial::operator+ (const commercial& other)
-{
-    if (this->type != other.type)
-    {
-        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
-    }
-
-    zone sumBase;
-    commercial sum;
-    sumBase = zone::operator+(other);
-
-    sum.type = this->type;
-    sum.pollution = sumBase.pollution;
-    sum.count = sumBase.count;
-
-    sum.population = this->population + other.population;
-    sum.goods = this->goods + other.goods;
-    sum.job = this->job + other.job;
-
-    return sum;
-
-}
-
-void commercial::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
-
-
-int commercial::getPopulation()
-{
-    return population;
-}
-
-int commercial::getGoods()
-{
-    return goods;
-}
-
-int commercial::getJob()
-{
-    return job;
-}
-
-
-void commercial::setPopulation(int val)
-{
-    population = val;
-}
-
-void commercial::setGoods(int val)
-{
-    goods = val;
-}
-
-void commercial::setJob(int val)
-{
-    job = val;
-}
-
-
-zone* commercial::operator+ (zone* other)
-{
-    if (other != nullptr && type != other->type)
-    {
-        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
-    }
-
-    commercial* sum = new commercial();
-
-    sum->type = type;
-
-    
-
-    commercial* d = dynamic_cast<commercial*>(other);
-
-    if (d)
-    {
-        sum->pollution = pollution + other->pollution;
-        sum->count = count + other->count;
-        sum->population = population + d->population;
-        sum->goods = goods + d->goods;
-        sum->job = job + d->job;
-
-
-        return sum;       
-    }
-    else
-    {
-        sum->pollution = pollution;
-        sum->count = count;
-        sum->population = population;
-        sum->goods = goods;
-        sum->job = job;
-
-
-        return sum;
-
-    }
-    
-    return sum;
-
-}
-
-
-zone* commercial::clone()
-{
-    return new commercial();
-}
 
 
 

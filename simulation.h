@@ -29,32 +29,7 @@ class config
 
 
 
-class commercial : public zone
-{
-    public:
-    commercial();
-    ~commercial();
-    int population;
-    int goods;
-    int job;
 
-    void derivedClassIdentifier () override;
-
-    int getPopulation() override;
-    int getGoods() override;
-    int getJob() override;
-
-
-    void setPopulation(int val) override;
-    void setGoods(int val) override;
-    void setJob(int val) override;
-
-    commercial operator+ (const commercial& other);
-
-    zone* operator+ (zone* other) override;
-
-    zone* clone() override;
-};
 
 
 class industrial : public zone
