@@ -93,8 +93,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
-            delete[] worker;
+            delete update;
+            delete worker;
 
             return;
 
@@ -113,8 +113,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
-            delete[] worker;
+            delete update;
+            delete worker;
 
             return;
 
@@ -139,8 +139,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
-            delete[] worker;
+            delete update;
+            delete worker;
 
             return;
 
@@ -164,8 +164,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
-            delete[] worker;
+            delete update;
+            delete worker;
 
             return;
 
@@ -180,8 +180,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
     }
 
-    delete [] update;
-    delete[] worker;
+    delete update;
+    delete worker;
 
     return;
 

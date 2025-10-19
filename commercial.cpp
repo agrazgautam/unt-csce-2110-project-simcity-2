@@ -102,14 +102,14 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
+            delete update;
 
             update = new industrial();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete [] update;
+            delete update;
 
 
         }
@@ -127,14 +127,14 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
+            delete update;
 
             update = new industrial();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete [] update;
+            delete update;
 
 
         }
@@ -158,14 +158,14 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
 
-            delete [] update;
+            delete update;
 
             update = new industrial();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete [] update;
+            delete update;
 
 
         }
@@ -178,8 +178,8 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
 
     }
 
-    delete [] worker;
-    delete [] goods;
+    delete worker;
+    delete goods;
 
     return;
 
