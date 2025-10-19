@@ -1,3 +1,4 @@
+
 #ifndef SIMULATION
 #define SIMULATION
 
@@ -44,6 +45,8 @@ class zone // Base Class
         zone(); // Base class Constructor
         zone(string name);
 
+        ~zone();
+
         // These are the basic property of a zone type.
         
         string type;
@@ -72,6 +75,7 @@ class commercial : public zone
 {
     public:
     commercial();
+    ~commercial();
     int population;
     int goods;
     int job;
@@ -99,6 +103,7 @@ class industrial : public zone
 {
     public:
     industrial();
+    ~industrial();
     int population;
     int goods;
     int job;
@@ -130,6 +135,7 @@ class residential : public zone
 {
     public:
     residential();
+    ~residential();
     int population;
     int job;
 

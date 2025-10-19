@@ -32,6 +32,11 @@ zone::zone(string name)
     count = 0;
 }
 
+zone::~zone()
+{
+    // Does nothing because there is no pointer in member variable
+}
+
 zone zone::operator+ (const zone& other)
 {
     if (this->type != other.type)
@@ -82,9 +87,25 @@ zone* zone::operator+ (zone* other)
 
     zone* sum = new zone();
 
-    sum->type = type;
-    sum->pollution = pollution + other->pollution;
-    sum->count = count + other->count;
+    zone* d = dynamic_cast<zone*>(other);
+
+    if (d)
+    {
+
+        sum->type = type;
+        sum->pollution = pollution + other->pollution;
+        sum->count = count + other->count;
+
+
+    }
+    else
+    {
+        sum->type = type;
+        sum->pollution = pollution;
+        sum->count = count;
+
+    }
+
 
     return sum;
 
@@ -107,6 +128,11 @@ commercial::commercial() : zone("C") // calling zone constructor
     population = 0;
     goods = 0;
     job = 0;
+
+}
+
+commercial::~commercial()
+{
 
 }
 
@@ -191,7 +217,6 @@ zone* commercial::operator+ (zone* other)
         sum->goods = goods + d->goods;
         sum->job = job + d->job;
 
-        delete [] d;
 
         return sum;       
     }
@@ -203,7 +228,6 @@ zone* commercial::operator+ (zone* other)
         sum->goods = goods;
         sum->job = job;
 
-        delete [] d;
 
         return sum;
 
@@ -232,6 +256,11 @@ industrial::industrial() : zone("I")
     population = 0;
     goods = 0;
     job = 0;
+}
+
+industrial::~industrial()
+{
+
 }
 
 
@@ -314,7 +343,6 @@ zone* industrial::operator+ (zone* other)
         sum->goods = goods + d->goods;
         sum->job = job + d->job;
 
-        delete [] d;
 
         return sum;       
     }
@@ -326,7 +354,6 @@ zone* industrial::operator+ (zone* other)
         sum->goods = goods;
         sum->job = job;
 
-        delete [] d;
 
         return sum;
 
@@ -355,6 +382,11 @@ residential::residential() : zone("R")
 {
     population = 0;
     job = 0;
+}
+
+residential::~residential()
+{
+
 }
 
 residential residential::operator+ (const residential& other)
@@ -426,7 +458,6 @@ zone* residential::operator+ (zone* other)
         sum->population = population + d->population;
         sum->job = job + d->job;
 
-        delete [] d;
 
         return sum;       
     }
@@ -437,7 +468,6 @@ zone* residential::operator+ (zone* other)
         sum->population = population;
         sum->job = job;
 
-        delete [] d;
 
         return sum;
 
