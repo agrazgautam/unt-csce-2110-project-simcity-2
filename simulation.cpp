@@ -546,6 +546,11 @@ zone* available(const vector<vector<zone*>>& grid, const string& type)
         }
     }
 
+    if (total == nullptr)
+    {
+        total = new zone();
+    }
+
     return total;
 }
 
@@ -571,6 +576,11 @@ zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const st
             }
 
         }
+    }
+
+    if (adjacentCell == nullptr)
+    {
+        adjacentCell = new zone();
     }
 
     return adjacentCell;
@@ -749,6 +759,11 @@ zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, cons
             }
 
         }
+    }
+
+    if (adjacentCell == nullptr)
+    {
+        adjacentCell = new zone();
     }
 
     return adjacentCell;
