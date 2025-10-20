@@ -53,7 +53,7 @@ class zone // Base Class
 
 
     zone operator+ (const zone& other);
-    virtual unique_ptr<zone> operator+ (unique_ptr<zone> other);
+    virtual unique_ptr<zone> operator+ (const unique_ptr<zone>& other);
     virtual unique_ptr<zone> clone();
 };
 

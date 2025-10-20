@@ -72,7 +72,7 @@ void zone::setGoods(int val){}
 void zone::setJob(int val){}
 
 
-unique_ptr<zone> zone::operator+ (unique_ptr<zone> other)
+unique_ptr<zone> zone::operator+ (const unique_ptr<zone>& other)
 {
     if (other != nullptr && type != other->type)
     {
