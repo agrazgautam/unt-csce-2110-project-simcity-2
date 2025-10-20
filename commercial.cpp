@@ -1,6 +1,8 @@
 #include "simulation.h"
 #include "zone.h"
 #include "commercial.h"
+#include "industrial.h"
+#include "residential.h"
 #include <vector>
 #include <stdexcept>
 #include <iostream>

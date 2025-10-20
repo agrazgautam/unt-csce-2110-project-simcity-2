@@ -1,4 +1,5 @@
 #include "simulation.h"
+#include "zone.h"
 #include "commercial.h"
 #include "residential.h"
 #include "industrial.h"
