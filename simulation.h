@@ -45,9 +45,9 @@ position largest(const vector<vector<zone*>>& grid, const string& type); // It w
 unique_ptr<zone> available(const vector<vector<zone*>>& grid, const string& type);
 
 
-zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type);
+unique_ptr<zone> adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type);
 
-zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type);
+unique_ptr<zone> selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type);
 
 position largestAdjacent(const vector<vector<zone*>>& grid, const string& type); // Returns the position of the largest adjacent total population
 

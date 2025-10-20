@@ -63,7 +63,7 @@ position largest(const vector<vector<zone*>>& grid, const string& type)
 
 unique_ptr<zone> available(const vector<vector<zone*>>& grid, const string& type)
 {
-    zone* total = nullptr;
+    unique_ptr<zone> total = nullptr;
     //total->type = type;
     for (vector<vector<zone*>>::const_iterator row = grid.begin(); row != grid.end(); row++)
     {
@@ -84,16 +84,16 @@ unique_ptr<zone> available(const vector<vector<zone*>>& grid, const string& type
 
     if (total == nullptr)
     {
-        total = new zone();
+        total = make_unique<zone>();
     }
 
     return total;
 }
 
 // This function will return the total values of the adjacent cells from a given position
-zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type)
+unique_ptr<zone> adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type)
 {
-    zone* adjacentCell = nullptr;
+    unique_ptr<zone> adjacentCell = nullptr;
 
 
     for (int row = (cell.row - 1); row <= (cell.row + 1); row++)
@@ -116,7 +116,7 @@ zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const st
 
     if (adjacentCell == nullptr)
     {
-        adjacentCell = new zone();
+        adjacentCell = make_unique<zone>();
     }
 
     return adjacentCell;
@@ -128,7 +128,7 @@ position largestAdjacent(const vector<vector<zone*>>& grid, const string& type)
 {
     position cell, largestCell;
     int population = 0;
-    zone* largestAdjacent = nullptr;
+    unique_ptr<zone> largestAdjacent = nullptr;
 
     for (size_t row = 0; row < grid.size(); row++)
     {
@@ -274,10 +274,10 @@ void updateAvailableZone(vector<vector<zone*>>& grid, zone* cell, const string& 
 }
 
 // This function will return the total values of and adjacent region for a given position
-zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type)
+unique_ptr<zone> selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type)
 {
 
-    zone* adjacentCell = nullptr;
+    unique_ptr<zone> adjacentCell = nullptr;
 
 
 
@@ -299,7 +299,7 @@ zone* selectRegion(const vector<vector<zone*>>& grid, const position& cell, cons
 
     if (adjacentCell == nullptr)
     {
-        adjacentCell = new zone();
+        adjacentCell = make_unique<zone>();
     }
 
     return adjacentCell;
