@@ -5,6 +5,8 @@
 #include <string>
 #include <iostream>
 
+#include <memory>
+
 using namespace std;
 
 
@@ -59,7 +61,7 @@ position largest(const vector<vector<zone*>>& grid, const string& type)
 
 }
 
-zone* available(const vector<vector<zone*>>& grid, const string& type)
+unique_ptr<zone> available(const vector<vector<zone*>>& grid, const string& type)
 {
     zone* total = nullptr;
     //total->type = type;

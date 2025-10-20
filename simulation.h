@@ -8,6 +8,9 @@
 #include <string>
 #include <vector>
 
+// Implementing unique_ptr for automatic memory deletion for certian cases
+#include <memory>
+
 using namespace std;
 
 // This is the config class which stores the basic simulation configuration data.
@@ -39,7 +42,7 @@ struct position
 position largest(const vector<vector<zone*>>& grid, const string& type); // It will return the position of the first largest value.
 
 
-zone* available(const vector<vector<zone*>>& grid, const string& type);
+unique_ptr<zone> available(const vector<vector<zone*>>& grid, const string& type);
 
 
 zone* adjacent(const vector<vector<zone*>>& grid, const position& cell, const string& type);
