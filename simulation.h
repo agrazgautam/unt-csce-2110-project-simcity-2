@@ -60,4 +60,6 @@ string capitalizeString(const string text);
 
 string whiteSpaceString(const string text);
 
+unique_ptr<zone> selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type, const int& radius);
+
 #endif

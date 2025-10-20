@@ -332,3 +332,36 @@ string whiteSpaceString(const string text)
 
     return value;
 }
+
+
+
+unique_ptr<zone> selectRegion(const vector<vector<zone*>>& grid, const position& cell, const string& type, const int& radius)
+{
+    unique_ptr<zone> adjacentCell = nullptr;
+
+
+
+    for (int row = (cell.row - radius); row <= (cell.row + radius); row++)
+    {
+        if ((row < 0) || (row > ( static_cast<int>(grid.size())-1 ))) {continue;}
+        
+        for (int col = (cell.col - radius); col <= (cell.col + radius); col++)
+        {
+            if ((col < 0) || ( col > (static_cast<int>(grid.at(row).size())-1) ) ) {continue;}
+
+            if (grid.at(row).at(col)->type == type)
+            {
+                adjacentCell = *(grid.at(row).at(col)) + adjacentCell;
+            }
+
+        }
+    }
+
+    if (adjacentCell == nullptr)
+    {
+        adjacentCell = make_unique<zone>();
+    }
+
+    return adjacentCell;
+
+}
