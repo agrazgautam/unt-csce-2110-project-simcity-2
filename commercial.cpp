@@ -80,20 +80,20 @@ void commercial::setJob(int val)
 }
 
 
-zone* commercial::operator+ (zone* other)
+unique_ptr<zone> commercial::operator+ (const unique_ptr<zone>& other)
 {
     if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
-    commercial* sum = new commercial();
+    unique_ptr<commercial> sum = make_unique<commercial>();
 
     sum->type = type;
 
     
 
-    commercial* d = dynamic_cast<commercial*>(other);
+    commercial* d = dynamic_cast<commercial*>(other.get());
 
     if (d)
     {
@@ -124,9 +124,9 @@ zone* commercial::operator+ (zone* other)
 }
 
 
-zone* commercial::clone()
+unique_ptr<zone> commercial::clone()
 {
-    return new commercial();
+    return make_unique<commercial>();
 }
 
 
@@ -208,9 +208,9 @@ void updateCommercial(vector<vector<zone*>>& grid, bool& state)
 // Update the values according to given instruction
 void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell, bool& state)
 {   
-    zone* worker = available(grid, "R"); // This will return Residential type class pointer
-    zone* goods = available(grid, "I"); // This will return Industrial type class pointer
-    zone* update = nullptr;
+    unique_ptr<zone> worker = available(grid, "R"); // This will return Residential type class pointer
+    unique_ptr<zone> goods = available(grid, "I"); // This will return Industrial type class pointer
+    unique_ptr<zone> update = nullptr;
 
     int population = grid.at(cell.row).at(cell.col)->getPopulation();
 
@@ -227,18 +227,17 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             grid.at(cell.row).at(cell.col)->count = 1;
             
 
-            update = new residential();
+            update = make_unique<residential>();
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
+            update.reset();
 
-            delete update;
-
-            update = new industrial();
+            update = make_unique<industrial>();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete update;
+            update.reset();
 
 
         }
@@ -252,18 +251,17 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             grid.at(cell.row).at(cell.col)->count = 1;
             
 
-            update = new residential();
+            update = make_unique<residential>();
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
+            update.reset();
 
-            delete update;
-
-            update = new industrial();
+            update = make_unique<industrial>();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete update;
+            update.reset();
 
 
         }
@@ -283,19 +281,17 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
             grid.at(cell.row).at(cell.col)->count = 1;
             
 
-            update = new residential();
+            update = make_unique<residential>();
             update->setJob(-worker->getJob());
             updateAvailableZone(grid, update, "R");
+            update.reset();
 
-            delete update;
-
-            update = new industrial();
+            update = make_unique<industrial>();
             update->setJob(0);
             update->setGoods(-goods->getGoods());
             updateAvailableZone(grid, update, "I");
 
-            delete update;
-
+            update.reset();
 
         }
 
@@ -307,8 +303,8 @@ void updateCommercialCondition(vector<vector<zone*>>& grid, const position& cell
 
     }
 
-    delete worker;
-    delete goods;
+    worker.reset();
+    goods.reset();
 
     return;
 

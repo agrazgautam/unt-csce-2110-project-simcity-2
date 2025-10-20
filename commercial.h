@@ -29,9 +29,9 @@ class commercial : public zone
 
     commercial operator+ (const commercial& other);
 
-    zone* operator+ (zone* other) override;
+    unique_ptr<zone> operator+ (const unique_ptr<zone>& other) override;
 
-    zone* clone() override;
+    unique_ptr<zone> clone() override;
 };
 
 
