@@ -96,6 +96,11 @@ void menuOptions(const vector<vector<zone*>>& grid)
 }
 
 
+void analysisMenu(const vector<vector<zone*>>& grid)
+{
+    menuOptions(grid);
+    return;
+}
 
 
 void analyzeSpecificRegion(const vector<vector<zone*>>& grid)

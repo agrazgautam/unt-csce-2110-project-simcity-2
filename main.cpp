@@ -3,6 +3,8 @@
 #include "commercial.h"
 #include "residential.h"
 #include "industrial.h"
+#include "analysis.h"
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -306,7 +308,7 @@ int main()
 
     while(true)
     {
-        cout << "Do you want to take a closer look at a region?: [y/n] ";
+        cout << "Do you want to analyze the data (Load Analysis Menu)?: [y/n] ";
         
         while (!(cin >> choice)) // error handling when invalid input is given
         {
@@ -319,59 +321,14 @@ int main()
 
         if (choice == 'y' || choice == 'Y')
         {   
-            while (true)
-            {
-            
-                cout << "Please enter the X-Coordinate (Column): ";
-
-                while (!(cin >> cell.col)) // error handling when invalid input is given
-                {
-                    cout << "Invalid input. Please try again with a valid integer." << endl;
-                    cin.clear();
-                    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-                }
-
-                cout << "Please enter the Y-Coordinate (Row): ";
-
-                while (!(cin >> cell.row)) // error handling when invalid input is given
-                {
-                    cout << "Invalid input. Please try again with a valid integer." << endl;
-                    cin.clear();
-                    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-                }
-
-                if (cell.row < 0 || cell.col < 0) {cout << "Invalid input. Please enter a positive number." << endl; continue;}
-
-                if ( cell.row > (static_cast<int>(grid.size())-1) || cell.col > (static_cast<int>(grid.at(0).size())-1))
-                {
-                    cout << "Invalid input. Please enter a value X-Coordinate: 0-" << grid.at(0).size()-1 << " Y-Coordinate: 0-" << grid.size()-1 << endl;
-                    continue;
-                }
-
-
-                cout << "Total Population of the Area: " << selectRegion(grid, cell, "C")->getPopulation() + selectRegion(grid, cell, "I")->getPopulation() + selectRegion(grid, cell, "R")->getPopulation() << endl
-                << "Commercial Population of the Area: " << selectRegion(grid, cell, "C")->getPopulation() << endl
-                << "Industrial Population of the Area: " << selectRegion(grid, cell, "I")->getPopulation() << endl
-                << "Residential Population of the Area: " << selectRegion(grid, cell, "R")->getPopulation() << endl
-                << "Total Pollution of the Area: " << selectRegion(grid, cell, "C")->pollution + selectRegion(grid, cell, "I")->pollution + selectRegion(grid, cell, "R")->pollution + selectRegion(grid, cell, "-")->pollution +
-                selectRegion(grid, cell, "T")->pollution + selectRegion(grid, cell, "#")->pollution + selectRegion(grid, cell, "P")->pollution + selectRegion(grid, cell, " ")->pollution << endl
-                << "Commercial Pollution of the Area: " << selectRegion(grid, cell, "C")->pollution << endl
-                << "Industrial Pollution of the Area: " << selectRegion(grid, cell, "I")->pollution << endl
-                << "Residential Pollution of the Area: " << selectRegion(grid, cell, "R")->pollution << endl;
-
-                cout << endl;
-                break;
-
-            }
-
+            analysisMenu(grid);            
         }
 
         else if (choice == 'n' || choice == 'N'){break;}
         else {cout << "Invalid input. Please try again." << endl;}
 
     }
+    
 
     // Delete the memory for zones
 
