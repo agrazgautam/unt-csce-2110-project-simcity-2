@@ -6,6 +6,8 @@
 #include <string>
 #include <iostream>
 
+#include <memory>
+
 
 
 
@@ -70,16 +72,16 @@ void zone::setGoods(int val){}
 void zone::setJob(int val){}
 
 
-zone* zone::operator+ (zone* other)
+unique_ptr<zone> zone::operator+ (unique_ptr<zone> other)
 {
     if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
-    zone* sum = new zone();
+    unique_ptr<zone> sum = make_unique<zone>();
 
-    zone* d = dynamic_cast<zone*>(other);
+    zone* d = dynamic_cast<zone*>(other.get());
 
     if (d)
     {
@@ -104,7 +106,7 @@ zone* zone::operator+ (zone* other)
 
 }
 
-zone* zone::clone()
+unique_ptr<zone> zone::clone()
 {
-    return new zone();
+    return make_unique<zone>();
 }

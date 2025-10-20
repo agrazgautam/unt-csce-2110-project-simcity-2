@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include <memory>
+
 
 using namespace std;
 
@@ -51,8 +53,8 @@ class zone // Base Class
 
 
     zone operator+ (const zone& other);
-    virtual zone* operator+ (zone* other);
-    virtual zone* clone();
+    virtual unique_ptr<zone> operator+ (unique_ptr<zone> other);
+    virtual unique_ptr<zone> clone();
 };
 
 
