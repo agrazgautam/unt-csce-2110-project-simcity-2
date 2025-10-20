@@ -69,18 +69,18 @@ void residential::setJob(int val)
 
 
 
-zone* residential::operator+ (zone* other)
+unique_ptr<zone> residential::operator+ (const unique_ptr<zone>& other)
 {
     if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
-    residential* sum = new residential();
+    unique_ptr<residential> sum = make_unique<residential>();
     sum->type = type;
 
 
-    residential* d = dynamic_cast<residential*>(other);
+    residential* d = dynamic_cast<residential*>(other.get());
 
     if (d)
     {
@@ -110,9 +110,9 @@ zone* residential::operator+ (zone* other)
 
 
 
-zone* residential::clone()
+unique_ptr<zone> residential::clone()
 {
-    return new residential();
+    return make_unique<residential>();
 }
 
 

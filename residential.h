@@ -24,9 +24,9 @@ class residential : public zone
     void setPopulation(int val) override;
     void setJob(int val) override;
 
-    zone* operator+ (zone* other) override;
+    unique_ptr<zone> operator+ (const unique_ptr<zone>& other) override;
 
-    zone* clone() override;
+    unique_ptr<zone> clone() override;
 };
 
 void updateResidential(vector<vector<zone*>>& grid, bool& state); // uses the original grid to make changes through pass by reference
