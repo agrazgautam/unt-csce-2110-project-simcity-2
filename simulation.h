@@ -54,7 +54,7 @@ position largestAdjacent(const vector<vector<zone*>>& grid, const string& type);
 
 void updatePollution(vector<vector<zone*>>& grid, const position& cell);
 
-void updateAvailableZone(vector<vector<zone*>>& grid, zone* cell, const string& type);
+void updateAvailableZone(vector<vector<zone*>>& grid, const unique_ptr<zone>& cell, const string& type);
 
 string capitalizeString(const string text);
 

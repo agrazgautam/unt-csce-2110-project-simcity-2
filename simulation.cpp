@@ -184,7 +184,7 @@ void updatePollution(vector<vector<zone*>>& grid, const position& cell)
 }
 
 // It willl update the values for available zones
-void updateAvailableZone(vector<vector<zone*>>& grid, zone* cell, const string& type)
+void updateAvailableZone(vector<vector<zone*>>& grid, const unique_ptr<zone>& cell, const string& type)
 {
 
     for (size_t row = 0; row < grid.size(); row++)
