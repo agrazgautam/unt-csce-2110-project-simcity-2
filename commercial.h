@@ -4,6 +4,7 @@
 #include "simulation.h"
 #include "zone.h"
 #include <vector>
+#include <memory>
 
 
 
