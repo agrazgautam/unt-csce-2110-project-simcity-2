@@ -5,6 +5,7 @@
 #include "zone.h"
 #include "commercial.h"
 #include "residential.h"
+#include <memory>
 
 
 class industrial : public zone
@@ -33,9 +34,9 @@ class industrial : public zone
 
     industrial operator+ (const industrial& other);
 
-    zone* operator+ (zone* other) override;
+    unique_ptr<zone> operator+ (const unique_ptr<zone>& other) override;
 
-    zone* clone() override;
+    unique_ptr<zone> clone() override;
 };
 
 

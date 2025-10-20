@@ -5,6 +5,7 @@
 #include <vector>
 #include <stdexcept>
 #include <iostream>
+#include <memory>
 
 
 industrial::industrial() : zone("I")
@@ -78,18 +79,18 @@ void industrial::setJob(int val)
 
 
 
-zone* industrial::operator+ (zone* other)
+unique_ptr<zone> industrial::operator+ (const unique_ptr<zone>& other)
 {
     if (other != nullptr && type != other->type)
     {
         throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
     }
 
-    industrial* sum = new industrial();
+    unique_ptr<industrial> sum = make_unique<industrial>();
     sum->type = type;
 
 
-    industrial* d = dynamic_cast<industrial*>(other);
+    industrial* d = dynamic_cast<industrial*>(other.get());
 
     if (d)
     {
@@ -120,9 +121,9 @@ zone* industrial::operator+ (zone* other)
 }
 
 
-zone* industrial::clone()
+unique_ptr<zone> industrial::clone()
 {
-    return new industrial();
+    return make_unique<industrial>();
 }
 
 
@@ -194,9 +195,9 @@ void updateIndustrial(vector<vector<zone*>>& grid, bool& state)
 // Update the values according to given instruction
 void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell, bool& state)
 {   
-    zone* worker = available(grid, "R"); // Returns pointer to Residential class
+    unique_ptr<zone> worker = available(grid, "R"); // Returns pointer to Residential class
 
-    zone* update = new residential();
+    unique_ptr<zone> update = make_unique<residential>();
     update->type = "R";
     update->setJob(-worker->getJob());
 
@@ -219,8 +220,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete update;
-            delete worker;
+            update.reset();
+            worker.reset();
 
             return;
 
@@ -239,8 +240,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete update;
-            delete worker;
+            update.reset();
+            worker.reset();
 
             return;
 
@@ -265,8 +266,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete update;
-            delete worker;
+            update.reset();
+            worker.reset();
 
             return;
 
@@ -290,8 +291,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
             updateAvailableZone(grid, update, "R");
 
-            delete update;
-            delete worker;
+            update.reset();
+            worker.reset();
 
             return;
 
@@ -306,8 +307,8 @@ void updateIndustrialCondition(vector<vector<zone*>>& grid, const position& cell
 
     }
 
-    delete update;
-    delete worker;
+    update.reset();
+    worker.reset();
 
     return;
 
