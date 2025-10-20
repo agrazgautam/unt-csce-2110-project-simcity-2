@@ -1,9 +1,120 @@
-#include "residential.h"
+#include "zone.h"
 #include "simulation.h"
+#include "residential.h"
+#include "industrial.h"
 #include "commercial.h"
 
 #include <vector>
 #include <stdexcept>
+
+
+
+residential::residential() : zone("R")
+{
+    population = 0;
+    job = 0;
+}
+
+residential::~residential()
+{
+
+}
+
+residential residential::operator+ (const residential& other)
+{
+    if (this->type != other.type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + this->type + " Type RHS: " + this->type);
+    }
+
+    zone sumBase;
+    residential sum;
+    sumBase = zone::operator+(other);
+
+    sum.type = this->type;
+    sum.pollution = sumBase.pollution;
+    sum.count = sumBase.count;
+
+    sum.population = this->population + other.population;
+    sum.job = this->job + other.job;
+
+    return sum;
+
+}
+
+void residential::derivedClassIdentifier () {/* This is just for identifying derived classes during runtime */}
+
+int residential::getPopulation()
+{
+    return population;
+}
+
+int residential::getJob()
+{
+    return job;
+}
+
+
+
+void residential::setPopulation(int val)
+{
+    population = val;
+}
+
+
+void residential::setJob(int val)
+{
+    job = val;
+}
+
+
+
+zone* residential::operator+ (zone* other)
+{
+    if (other != nullptr && type != other->type)
+    {
+        throw invalid_argument("The type must match for adding. Type LHS: " + type + " Type RHS: " + other->type);
+    }
+
+    residential* sum = new residential();
+    sum->type = type;
+
+
+    residential* d = dynamic_cast<residential*>(other);
+
+    if (d)
+    {
+        sum->pollution = pollution + other->pollution;
+        sum->count = count + other->count;
+        sum->population = population + d->population;
+        sum->job = job + d->job;
+
+
+        return sum;       
+    }
+    else
+    {
+        sum->pollution = pollution;
+        sum->count = count;
+        sum->population = population;
+        sum->job = job;
+
+
+        return sum;
+
+    }
+    
+    return sum;
+
+}
+
+
+
+zone* residential::clone()
+{
+    return new residential();
+}
+
 
 
 /*

@@ -2,7 +2,32 @@
 #define RESIDENTIAL
 
 #include "simulation.h"
+#include "zone.h"
 #include "commercial.h"
+
+
+class residential : public zone
+{
+    public:
+    residential();
+    ~residential();
+    int population;
+    int job;
+
+    void derivedClassIdentifier () override;
+
+    residential operator+ (const residential& other);
+
+    int getPopulation() override;
+    int getJob() override;
+
+    void setPopulation(int val) override;
+    void setJob(int val) override;
+
+    zone* operator+ (zone* other) override;
+
+    zone* clone() override;
+};
 
 void updateResidential(vector<vector<zone*>>& grid, bool& state); // uses the original grid to make changes through pass by reference
 
