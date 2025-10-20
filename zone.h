@@ -32,7 +32,7 @@ class zone // Base Class
         zone(); // Base class Constructor
         zone(string name);
 
-        ~zone();
+        virtual ~zone();
 
         // These are the basic property of a zone type.
         
